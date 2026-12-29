@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Paleta oficial derivada do logotipo Defesa Civil (azul escuro + amarelo-âmbar) */
+  --color-dc-blue-950: #001B42;
+  --color-dc-blue-900: #002861;
+  --color-dc-blue-800: #003580;
+  --color-dc-blue-700: #0B4A9E;
+  --color-dc-yellow-500: #FCA311;
+  --color-dc-yellow-400: #FFB829;
+  --color-dc-yellow-100: #FFF3CC;
+  --color-dc-yellow-50: #FFF9E6;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(135deg, #001F4D 0%, #003580 50%, #F7A600 140%);
+    color: #0B1F3A;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.dc-workspace-bg {
+  background:
+    radial-gradient(circle at 96% 2%, rgba(252, 163, 17, 0.32) 0%, rgba(252, 163, 17, 0.08) 28%, rgba(252, 163, 17, 0) 52%),
+    radial-gradient(circle at 4% 98%, rgba(0, 43, 102, 0.28) 0%, rgba(0, 53, 128, 0.08) 32%, rgba(0, 53, 128, 0) 55%),
+    linear-gradient(155deg, #EEF3FA 0%, #FFF7DB 48%, #E4ECF7 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 53, 128, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 53, 128, 0.55);
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(252, 163, 17, 0.35);
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(252, 163, 17, 0.6);
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #E6EDF4;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 34, 82, 0.2);
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+  }
+}

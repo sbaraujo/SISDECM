@@ -1,0 +1,6 @@
+{
+  "name": "SYGMA DEFESA CIVIL AI",
+  "description": "Sistema Integrado de Gestão, Inteligência, Geoprocessamento e Operações de Proteção e Defesa Civil Municipal — Offline-First com banco SQLite local e portabilidade USB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

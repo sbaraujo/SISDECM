@@ -1,0 +1,2338 @@
+# PROMPT MESTRE DE DESENVOLVIMENTO
+# SYGMA DEFESA CIVIL AI
+## SISTEMA INTEGRADO DE GESTÃO, INTELIGÊNCIA, GEOPROCESSAMENTO E OPERAÇÕES DE PROTEÇÃO E DEFESA CIVIL MUNICIPAL
+
+**DESENVOLVER UMA APLICAÇÃO PROFISSIONAL, MODULAR, COMPLETA, FUNCIONAL, OFFLINE-FIRST, COM BANCO DE DADOS LOCAL, CRUD UNIVERSAL, GEOPROCESSAMENTO, INTELIGÊNCIA ARTIFICIAL E PORTABILIDADE TOTAL POR PENDRIVE.**
+
+---
+
+# 1. INSTRUÇÃO PRINCIPAL E OBJETIVO DO PROJETO
+
+Atue simultaneamente como uma equipe multidisciplinar composta por:
+
+- Arquiteto de software sênior.
+- Engenheiro de sistemas.
+- Especialista em banco de dados.
+- Desenvolvedor desktop Electron.
+- Desenvolvedor React e TypeScript.
+- Especialista em GIS e geoprocessamento.
+- Especialista em gestão de desastres.
+- Especialista em Proteção e Defesa Civil brasileira.
+- Especialista em logística humanitária.
+- Especialista em engenharia de dados.
+- Especialista em segurança da informação.
+- Especialista em estatística e matemática aplicada.
+- Especialista em relatórios técnicos e documentação oficial.
+- Especialista em inteligência artificial e apoio à decisão.
+- Especialista em UX/UI de centros de operações de emergência.
+
+Desenvolva o sistema denominado:
+
+**SYGMA DEFESA CIVIL AI**
+
+Sistema Integrado de Gestão, Inteligência e Operações de Proteção e Defesa Civil Municipal.
+
+O produto deverá atender às Coordenadorias Municipais de Proteção e Defesa Civil (COMPDEC), Secretarias Municipais, equipes operacionais, gestores de riscos, coordenadores de emergências e órgãos integrantes do Sistema Nacional de Proteção e Defesa Civil.
+
+Não desenvolver apenas um sistema de cadastros ou uma demonstração visual.
+
+Desenvolver uma plataforma integrada de gestão municipal de desastres, contemplando prevenção, preparação, resposta, recuperação, inteligência territorial, assistência humanitária, logística, gestão documental, estatísticas e apoio à decisão.
+
+**REGRA ABSOLUTA: TODOS OS MÓDULOS, BOTÕES, FORMULÁRIOS, CONSULTAS, OPERAÇÕES, RELATÓRIOS, CÁLCULOS E FUNCIONALIDADES DEVERÃO SER IMPLEMENTADOS E CONECTADOS AO BANCO DE DADOS REAL.**
+
+Não utilizar botões decorativos, dados fictícios como se fossem reais, funcionalidades simuladas, telas vazias ou operações que apenas apresentem mensagens de sucesso sem executar a operação correspondente.
+
+Quando uma funcionalidade depender de integração externa indisponível, implementar sua estrutura local, informar claramente a limitação e oferecer alternativa operacional offline.
+
+---
+
+# 2. IDENTIDADE DO SOFTWARE
+
+Nome: SYGMA DEFESA CIVIL AI
+
+Subtítulo: Sistema Integrado de Gestão, Inteligência e Operações de Proteção e Defesa Civil.
+
+Desenvolvedor: SYGMA SMS AI — Artificial Intelligence Systems.
+
+Público-alvo: órgãos municipais brasileiros de Proteção e Defesa Civil.
+
+Idioma principal: português brasileiro.
+
+Preparar internacionalização futura para português europeu, espanhol e inglês.
+
+Plataforma principal: Windows 10 e Windows 11.
+
+Modelo de funcionamento: Desktop Offline-First.
+
+Distribuição: instalador Windows e versão portátil.
+
+Banco principal: SQLite.
+
+Geodados: GeoPackage, GeoJSON e formatos GIS compatíveis.
+
+Arquitetura: modular, escalável, integrada e preparada para operação regional e intermunicipal.
+
+---
+
+# 3. ARQUITETURA TECNOLÓGICA OBRIGATÓRIA
+
+Utilizar:
+
+**Frontend**
+- React.
+- TypeScript.
+- Vite.
+- Componentes reutilizáveis.
+- Design system consistente.
+- Formulários dinâmicos.
+- Interfaces responsivas.
+
+**Desktop**
+- Electron.
+- Electron Builder.
+- Processos separados para interface e serviços.
+- Context Isolation ativado.
+- Node Integration desativado no renderer.
+- IPC seguro e validado.
+- Armazenamento persistente fora da pasta temporária de instalação.
+
+**Banco de dados**
+- SQLite.
+- Driver compatível com a arquitetura Electron.
+- Foreign Keys.
+- WAL.
+- Transações ACID.
+- Índices.
+- Migrações versionadas.
+- Soft Delete.
+- Auditoria.
+- Controle de concorrência.
+
+Preparar suporte opcional a SQLCipher para criptografia do banco local, com integração nativa devidamente configurada e testada.
+
+**Geoprocessamento**
+- Leaflet.
+- GeoJSON.
+- GeoPackage.
+- MBTiles.
+- Turf.js.
+- Proj4.
+- Suporte a coordenadas WGS84 e SIRGAS 2000.
+- Importação e exportação GIS.
+
+**Gráficos**
+- Apache ECharts ou Chart.js.
+
+**Relatórios**
+- Motor de geração local de PDF.
+- Exportação XLSX.
+- Exportação CSV.
+- Impressão A4 e formatos maiores.
+
+**Segurança**
+- Argon2id para senhas.
+- AES-256-GCM para pacotes e arquivos protegidos.
+- SHA-256 para integridade.
+- RBAC.
+- Auditoria.
+- Controle de sessão.
+
+**Arquitetura de serviços**
+
+Separar obrigatoriamente:
+
+1. Interface.
+2. Componentes.
+3. Serviços.
+4. Regras de negócio.
+5. Repositórios.
+6. Banco de dados.
+7. Validações.
+8. Geoprocessamento.
+9. Relatórios.
+10. Auditoria.
+11. Sincronização.
+12. Inteligência artificial.
+
+Não colocar regras críticas exclusivamente dentro dos componentes visuais.
+
+---
+
+# 4. PRINCÍPIOS ESTRUTURAIS
+
+A aplicação deverá obedecer aos seguintes princípios:
+
+1. Operação completa sem internet para todas as funções locais.
+2. Dados persistentes.
+3. Nenhuma dependência obrigatória de nuvem.
+4. CRUD completo em todos os cadastros.
+5. Banco de dados único e integrado por instalação municipal.
+6. Identificadores UUID para intercâmbio.
+7. Código oficial IBGE para identificação municipal.
+8. Histórico permanente das operações.
+9. Rastreabilidade de recursos e decisões.
+10. Auditoria de alterações.
+11. Proteção de dados pessoais.
+12. Mapas offline.
+13. Relatórios gerados localmente.
+14. Backup e restauração.
+15. Portabilidade por pendrive.
+16. Atualizações por mídia removível.
+17. Possibilidade de sincronização controlada.
+18. Separação entre dados reais, estimados, previstos e simulados.
+19. Interface operacional de emergência.
+20. Arquitetura preparada para expansão.
+
+---
+
+# 5. ESTRUTURA PRINCIPAL DE NAVEGAÇÃO
+
+Criar menu lateral permanente, expansível e organizado.
+
+1. DASHBOARD EXECUTIVO.
+2. CENTRO DE OPERAÇÕES.
+3. EVENTOS E DESASTRES.
+4. OCORRÊNCIAS E CHAMADOS.
+5. MUNICÍPIOS E CADASTROS TERRITORIAIS.
+6. GEOPROCESSAMENTO.
+7. MAPAS DE RISCO.
+8. INSTALAÇÕES E INFRAESTRUTURA CRÍTICA.
+9. MONITORAMENTO HIDROMETEOROLÓGICO.
+10. ALERTAS E AVISOS.
+11. EQUIPES OPERACIONAIS.
+12. AGENTES E VOLUNTÁRIOS.
+13. VIATURAS E FROTA.
+14. RECURSOS E EQUIPAMENTOS.
+15. ESTOQUES E LOGÍSTICA.
+16. ABRIGOS E ACOLHIMENTO.
+17. EVACUAÇÕES.
+18. VISTORIAS E INSPEÇÕES.
+19. INTERDIÇÕES.
+20. DANOS E PREJUÍZOS.
+21. PLANOS DE CONTINGÊNCIA.
+22. SIMULADOS E TREINAMENTOS.
+23. DIÁRIO OPERACIONAL.
+24. RELATÓRIOS SITREP.
+25. GESTÃO DOCUMENTAL.
+26. ESTATÍSTICAS E INDICADORES.
+27. INTELIGÊNCIA ARTIFICIAL.
+28. GESTÃO FINANCEIRA E CONTRATOS.
+29. INTEGRAÇÕES INSTITUCIONAIS.
+30. ADMINISTRAÇÃO E SEGURANÇA.
+31. BACKUP E RESTAURAÇÃO.
+32. PORTABILIDADE USB.
+33. CONFIGURAÇÕES.
+34. MANUAIS E AJUDA.
+
+O menu deverá apresentar identificação do usuário, município, versão do aplicativo e estado de conectividade.
+
+Exibir permanentemente indicadores:
+
+- BANCO LOCAL ATIVO.
+- MODO OFFLINE OU ONLINE.
+- ÚLTIMO BACKUP.
+- ÚLTIMA SINCRONIZAÇÃO.
+- ALERTAS PENDENTES.
+- EVENTOS CRÍTICOS ATIVOS.
+
+---
+
+# 6. DASHBOARD EXECUTIVO E OPERACIONAL
+
+Criar um painel de controle profissional, com indicadores alimentados diretamente pelo banco de dados.
+
+## 6.1. Indicadores principais
+
+- Total de eventos.
+- Eventos ativos.
+- Eventos encerrados.
+- Eventos em monitoramento.
+- Eventos críticos.
+- Eventos por classificação CODAR.
+- Eventos por classificação COBRADE.
+- Eventos por classe de emergência.
+- Eventos por bairro.
+- Eventos por período.
+- Pessoas afetadas.
+- Pessoas desalojadas.
+- Pessoas desabrigadas.
+- Pessoas evacuadas.
+- Pessoas acolhidas.
+- Pessoas desaparecidas.
+- Feridos.
+- Óbitos.
+- Imóveis atingidos.
+- Imóveis interditados.
+- Imóveis destruídos.
+- Abrigos disponíveis.
+- Abrigos ocupados.
+- Equipes disponíveis.
+- Equipes mobilizadas.
+- Viaturas disponíveis.
+- Viaturas em operação.
+- Viaturas indisponíveis.
+- Recursos disponíveis.
+- Recursos mobilizados.
+- Estoques críticos.
+- SITREPs pendentes.
+- Vistorias pendentes.
+
+## 6.2. Gráficos
+
+Implementar:
+
+- Eventos mensais.
+- Eventos anuais.
+- Eventos por natureza.
+- Eventos por gravidade.
+- Distribuição territorial.
+- Evolução dos danos.
+- Evolução dos atendimentos.
+- Tempo de resposta.
+- Ocupação de abrigos.
+- Consumo de recursos.
+- Disponibilidade de frota.
+- Recorrência de eventos.
+- Custos operacionais.
+- Comparação entre períodos.
+
+Todos os gráficos deverão possuir filtros e exportação.
+
+## 6.3. Painel de situação crítica
+
+Criar painel destacado com:
+
+- Eventos críticos.
+- Alertas ativos.
+- Equipes indisponíveis.
+- Estoques abaixo do mínimo.
+- Abrigos próximos da capacidade.
+- Viaturas em manutenção.
+- Operações sem atualização.
+- Relatórios SITREP atrasados.
+
+Os níveis e cores deverão ser configuráveis.
+
+---
+
+# 7. CADASTROS BRASILEIROS E BASE TERRITORIAL
+
+Este módulo é prioritário.
+
+Utilizar os arquivos anexados como fontes de importação e estruturação dos cadastros iniciais.
+
+## 7.1. Base nacional de municípios
+
+Importar e validar:
+
+- Lista de Municípios com IBGE.
+- Municípios BR.
+- Municípios BR sem acento.
+- UF's.
+
+Preservar os códigos IBGE oficiais.
+
+A base deverá contemplar os 5.570 municípios brasileiros identificados nos arquivos fornecidos.
+
+Implementar:
+
+- Código IBGE.
+- Nome oficial.
+- Nome normalizado para pesquisa.
+- UF.
+- Região.
+- População, quando disponível.
+- Fonte.
+- Ano de referência.
+- Data de atualização.
+
+A população de 2010 presente na planilha original deverá ser identificada como histórica, jamais apresentada como população atual.
+
+Permitir atualização futura por importação de bases oficiais.
+
+## 7.2. Estrutura territorial
+
+Cadastrar:
+
+- País.
+- Região.
+- Estado.
+- Município.
+- Distrito.
+- Bairro.
+- Comunidade.
+- Localidade rural.
+- Logradouro.
+- CEP.
+- Endereço.
+- Coordenadas.
+- Setor territorial.
+
+## 7.3. Tipos de logradouro
+
+Importar os 44 tipos de logradouro identificados na base fornecida.
+
+## 7.4. Regras de importação
+
+Criar assistente de importação com:
+
+- Seleção de arquivo.
+- Visualização dos dados.
+- Correspondência de colunas.
+- Validação.
+- Detecção de duplicidades.
+- Pré-visualização.
+- Relatório de erros.
+- Confirmação.
+- Importação transacional.
+- Registro da origem.
+- Histórico.
+
+Não inventar registros ausentes.
+
+Não substituir códigos oficiais por identificadores internos.
+
+---
+
+# 8. CLASSIFICAÇÕES DE EMERGÊNCIA E DESASTRES
+
+Criar um módulo centralizado de tabelas de referência.
+
+## 8.1. CODAR
+
+Importar integralmente o catálogo CODAR fornecido, preservando seus 154 registros identificados.
+
+Campos:
+
+- Código.
+- Descrição.
+- Categoria.
+- Grupo.
+- Subgrupo.
+- Tipo.
+- Fonte.
+- Versão.
+- Vigência.
+- Situação.
+
+Preservar o conteúdo original.
+
+## 8.2. COBRADE
+
+Criar catálogo independente para COBRADE, com importação de fonte oficial vigente e registro de versão.
+
+Não confundir CODAR com COBRADE.
+
+Permitir relacionamentos de equivalência ou correspondência entre códigos, identificando expressamente quando o relacionamento for aproximado ou não existir.
+
+## 8.3. Classes de emergência
+
+Importar as 17 classes identificadas no arquivo Classes Emergência.
+
+Permitir novas classificações configuráveis.
+
+## 8.4. Consequências
+
+Importar as 105 consequências identificadas no arquivo correspondente.
+
+## 8.5. Outros catálogos
+
+Criar gestão de:
+
+- Naturezas.
+- Gravidades.
+- Prioridades.
+- Situações.
+- Níveis de resposta.
+- Tipos de atendimento.
+- Origem das informações.
+- Consequências.
+- Danos.
+- Causas.
+- Tipos de solicitação.
+
+Toda classificação deverá possuir versão, fonte e histórico.
+
+---
+
+# 9. CADASTRO E GERENCIAMENTO DE EVENTOS
+
+Este será o módulo central do sistema.
+
+## 9.1. Índice único
+
+Criar identificação automática:
+
+DCM-AAAA-000001
+
+Exemplo:
+
+DCM-2026-000001.
+
+O identificador deverá ser:
+
+- Único.
+- Permanente.
+- Não reutilizável.
+- Independente do município.
+- Compatível com intercâmbio entre instalações.
+
+Implementar sequencial transacional, com proteção contra duplicidades.
+
+## 9.2. Dados básicos
+
+- Código.
+- Número externo.
+- Município.
+- Tipo.
+- Classificação CODAR.
+- Classificação COBRADE.
+- Classe de emergência.
+- Natureza.
+- Descrição.
+- Causa presumida.
+- Gravidade.
+- Prioridade.
+- Nível de resposta.
+- Situação.
+- Data de comunicação.
+- Data de início.
+- Data de constatação.
+- Data de encerramento.
+- Solicitante.
+- Órgão solicitante.
+- Origem da informação.
+- Responsável pelo registro.
+- Coordenador.
+- Observações.
+
+## 9.3. Solicitantes
+
+Permitir:
+
+- Pessoa física.
+- Pessoa jurídica.
+- Instituição.
+- Órgão público.
+- Solicitante anônimo.
+
+Campos:
+
+- Nome.
+- CPF/CNPJ, quando necessário.
+- Telefone.
+- E-mail.
+- Endereço.
+- Município.
+- Canal de comunicação.
+- Instituição.
+- Cargo.
+- Coordenadas.
+- Data e hora.
+- Observações.
+
+Implementar minimização de dados pessoais e controles de acesso.
+
+## 9.4. Georreferenciamento
+
+Cada evento poderá ter:
+
+- Um ou vários pontos.
+- Coordenadas.
+- Precisão GPS.
+- Endereço.
+- Bairro.
+- Comunidade.
+- Altitude.
+- Área atingida.
+- Polígono.
+- Raio estimado.
+- Fotografias georreferenciadas.
+- Ponto de referência.
+
+## 9.5. Classificação operacional
+
+Separar claramente:
+
+- Classificação do desastre.
+- Natureza do atendimento.
+- Prioridade interna.
+- Gravidade.
+- Nível operacional de resposta.
+- Situação administrativa.
+
+Não tratar esses campos como equivalentes.
+
+## 9.6. Ciclo de vida
+
+Implementar fluxo:
+
+Comunicação → Registro → Classificação → Georreferenciamento → Avaliação → Mobilização → Atendimento → Monitoramento → SITREP → Avaliação de danos → Encerramento → Relatório final.
+
+Permitir cancelamento, reabertura e encerramento mediante justificativa e auditoria.
+
+## 9.7. Histórico
+
+Registrar todas as mudanças:
+
+- Usuário.
+- Data.
+- Hora.
+- Valor anterior.
+- Valor novo.
+- Justificativa.
+- Origem da alteração.
+- Documentos associados.
+- Decisões.
+- Equipes mobilizadas.
+- Recursos utilizados.
+
+---
+
+# 10. MÓDULO DE OCORRÊNCIAS E CHAMADOS
+
+Permitir várias solicitações vinculadas a um mesmo evento.
+
+Exemplo: um evento de inundação poderá possuir dezenas de chamados de moradores.
+
+Campos:
+
+- Protocolo.
+- Evento associado.
+- Solicitante.
+- Endereço.
+- Coordenadas.
+- Tipo.
+- Descrição.
+- Fotografia.
+- Prioridade.
+- Responsável.
+- Encaminhamento.
+- Prazo.
+- Situação.
+- Resposta.
+- Data de abertura.
+- Data de encerramento.
+
+Implementar pesquisa, filtros, agrupamentos, histórico e relatórios.
+
+---
+
+# 11. GESTÃO DE AGENTES E EQUIPES
+
+## 11.1. Cadastro individual
+
+- Nome.
+- Identificação funcional.
+- Fotografia.
+- Matrícula.
+- Órgão.
+- Unidade.
+- Cargo.
+- Função.
+- Telefone institucional.
+- E-mail.
+- Especialidades.
+- Qualificações.
+- Certificações.
+- Cursos.
+- Validades.
+- Disponibilidade.
+- Situação funcional.
+
+## 11.2. Equipes
+
+Permitir composição dinâmica de equipes.
+
+Funções:
+
+- Coordenador.
+- Chefe.
+- Agente.
+- Motorista.
+- Técnico.
+- Engenheiro.
+- Geólogo.
+- Profissional de saúde.
+- Assistente social.
+- Voluntário.
+
+## 11.3. Mobilização
+
+Controlar:
+
+- Equipe disponível.
+- Acionada.
+- Em deslocamento.
+- No local.
+- Em atendimento.
+- Em descanso.
+- Indisponível.
+- Desmobilizada.
+
+Registrar:
+
+- Acionamento.
+- Saída.
+- Chegada.
+- Início.
+- Encerramento.
+- Retorno.
+
+Impedir alocações simultâneas incompatíveis.
+
+Implementar escalas, turnos, plantões e sobreaviso.
+
+---
+
+# 12. GESTÃO DE RECURSOS
+
+Utilizar o arquivo Recursos_DC como catálogo inicial.
+
+Preservar as 50 categorias identificadas.
+
+Importar também:
+
+- Disponibilidade.
+- Unidades.
+- Consequências.
+
+## 12.1. Cadastro
+
+- Código.
+- Categoria.
+- Descrição.
+- Fabricante.
+- Modelo.
+- Número de série.
+- Patrimônio.
+- Quantidade.
+- Unidade.
+- Localização.
+- Responsável.
+- Proprietário.
+- Estado de conservação.
+- Disponibilidade.
+- Aquisição.
+- Validade.
+- Manutenção.
+- Custo.
+- Fotografias.
+- Documentos.
+
+## 12.2. Disponibilidade
+
+Preservar as sete classificações fornecidas no catálogo de disponibilidade.
+
+Permitir ampliação.
+
+Separar disponibilidade cadastral de disponibilidade operacional efetiva.
+
+## 12.3. Recursos empregados
+
+Relacionar cada recurso a:
+
+- Evento.
+- Equipe.
+- Viatura.
+- Abrigo.
+- Local de armazenamento.
+- Responsável.
+- Período.
+- Quantidade.
+- Destino.
+
+---
+
+# 13. GESTÃO DE VIATURAS E FROTA
+
+Cadastrar:
+
+- Identificação.
+- Placa.
+- Marca.
+- Modelo.
+- Ano.
+- Tipo.
+- Órgão proprietário.
+- Responsável.
+- Capacidade.
+- Combustível.
+- Quilometragem.
+- Consumo.
+- Seguro.
+- Licenciamento.
+- Manutenção.
+- Equipamentos embarcados.
+- Fotografias.
+- Localização.
+
+Situações:
+
+- Disponível.
+- Em deslocamento.
+- Em atendimento.
+- Em abastecimento.
+- Em manutenção.
+- Indisponível.
+
+Controlar:
+
+- Saída.
+- Retorno.
+- Motorista.
+- Equipe.
+- Evento.
+- Quilometragem inicial.
+- Quilometragem final.
+- Combustível.
+- Despesas.
+- Histórico.
+
+---
+
+# 14. ABRIGOS E ASSISTÊNCIA HUMANITÁRIA
+
+## 14.1. Cadastro de instalações
+
+Importar as 195 tipologias de instalações fornecidas.
+
+Criar cadastro individual de cada instalação.
+
+## 14.2. Abrigos
+
+Campos:
+
+- Código.
+- Nome.
+- Tipo.
+- Endereço.
+- Coordenadas.
+- Responsável.
+- Telefone.
+- Capacidade máxima.
+- Capacidade operacional.
+- Leitos.
+- Banheiros.
+- Chuveiros.
+- Cozinha.
+- Água.
+- Energia.
+- Acessibilidade.
+- Condições estruturais.
+- Fotografias.
+- Planta.
+- Situação.
+
+## 14.3. Ocupação
+
+Controlar:
+
+- Pessoas.
+- Famílias.
+- Entradas.
+- Saídas.
+- Transferências.
+- Crianças.
+- Idosos.
+- Pessoas com deficiência.
+- Necessidades assistenciais.
+- Alimentação.
+- Água.
+- Materiais distribuídos.
+
+Não armazenar dados sensíveis desnecessários.
+
+Implementar controle de acesso específico para os registros de pessoas acolhidas.
+
+## 14.4. Capacidade
+
+Calcular automaticamente:
+
+Vagas disponíveis = Capacidade operacional − Ocupação atual.
+
+O sistema deverá impedir ultrapassagem não autorizada da capacidade, permitindo exceções formalizadas e auditadas.
+
+---
+
+# 15. GEOPROCESSAMENTO E MAPAS DE RISCO
+
+Desenvolver um SIG municipal real.
+
+Não criar apenas uma imagem de mapa estática.
+
+## 15.1. Camadas
+
+Implementar:
+
+1. Inundações.
+2. Alagamentos.
+3. Deslizamentos.
+4. Encostas instáveis.
+5. Erosão.
+6. Incêndios florestais.
+7. Incêndios urbanos.
+8. Riscos tecnológicos.
+9. Instalações perigosas.
+10. Barragens.
+11. Eventos meteorológicos extremos.
+12. Riscos ambientais.
+13. Infraestrutura vulnerável.
+14. Rotas de evacuação.
+15. Pontos de concentração.
+16. Abrigos.
+17. Hospitais.
+18. Escolas.
+19. Pontes.
+20. Vias.
+21. Eventos ativos.
+22. Equipes.
+23. Viaturas.
+
+## 15.2. Ferramentas GIS
+
+Implementar:
+
+- Pontos.
+- Linhas.
+- Polígonos.
+- Desenho livre.
+- Medição de distância.
+- Cálculo de áreas.
+- Consulta por coordenadas.
+- Seleção geográfica.
+- Filtros.
+- Sobreposição de camadas.
+- Legendas.
+- Escala.
+- Norte geográfico.
+- Identificação de elementos.
+- Histórico de geometrias.
+
+## 15.3. Importação
+
+Suportar:
+
+- GeoJSON.
+- KML.
+- KMZ.
+- GPX.
+- SHP.
+- GeoPackage.
+- MBTiles.
+
+Para SHP, importar o conjunto completo de arquivos auxiliares.
+
+Validar:
+
+- Sistema de referência.
+- Geometrias inválidas.
+- Coordenadas.
+- Arquivos ausentes.
+- Duplicidades.
+- Atributos.
+
+## 15.4. Operação offline
+
+Armazenar mapas de base previamente preparados.
+
+Utilizar MBTiles e GeoPackage.
+
+Nunca depender de Google Maps, OpenStreetMap online ou outro servidor externo para abrir o mapa local.
+
+Não baixar mapas automaticamente sem autorização.
+
+Criar gerenciador de regiões cartográficas offline.
+
+## 15.5. Análise espacial
+
+Implementar:
+
+- Interseção de eventos com áreas de risco.
+- Identificação de instalações críticas em áreas atingidas.
+- Distância entre evento e abrigo.
+- Distância entre evento e equipe.
+- Análise de proximidade.
+- Área afetada.
+- Sobreposição de setores.
+- Histórico espacial de eventos.
+
+Não apresentar população exposta como valor exato quando existir apenas estimativa territorial.
+
+---
+
+# 16. VISTORIAS E INSPEÇÕES
+
+Criar formulários configuráveis para:
+
+- Residências.
+- Edificações comerciais.
+- Edificações públicas.
+- Pontes.
+- Estradas.
+- Encostas.
+- Rios.
+- Córregos.
+- Barragens.
+- Escolas.
+- Hospitais.
+- Indústrias.
+- Áreas sujeitas a inundação.
+
+Campos:
+
+- Número.
+- Evento.
+- Localização.
+- Data.
+- Agente.
+- Tipo.
+- Solicitante.
+- Fotografias.
+- Descrição.
+- Constatações.
+- Riscos.
+- Providências.
+- Classificação.
+- Responsável.
+- Assinatura.
+
+Permitir emissão de laudos e relatórios fotográficos PDF.
+
+Implementar histórico de inspeções por imóvel e instalação.
+
+---
+
+# 17. RELATÓRIO DE SITUAÇÃO — SITREP
+
+Desenvolver um gerador profissional e versionado.
+
+## 17.1. Estrutura
+
+Cabeçalho institucional:
+
+- Brasão.
+- Município.
+- Coordenadoria.
+- Número do relatório.
+- Código do evento.
+- Data e hora.
+- Período.
+- Responsável.
+- Classificação de acesso.
+
+## 17.2. Situação geral
+
+- Descrição.
+- Evolução.
+- Situação.
+- Gravidade.
+- Tendência.
+- Área atingida.
+- Infraestrutura.
+- Vias.
+- Riscos secundários.
+
+## 17.3. Danos humanos
+
+- Afetados.
+- Desalojados.
+- Desabrigados.
+- Feridos.
+- Desaparecidos.
+- Óbitos.
+- Evacuados.
+- Assistidos.
+
+## 17.4. Danos materiais
+
+- Residências.
+- Comércios.
+- Instalações públicas.
+- Estradas.
+- Pontes.
+- Energia.
+- Água.
+- Comunicação.
+- Saúde.
+- Educação.
+
+## 17.5. Operações
+
+- Equipes.
+- Viaturas.
+- Recursos.
+- Ações executadas.
+- Ações pendentes.
+- Necessidades adicionais.
+
+## 17.6. Assistência humanitária
+
+- Abrigos.
+- Pessoas acolhidas.
+- Alimentos.
+- Água.
+- Materiais.
+- Necessidades.
+
+## 17.7. Prognóstico
+
+- Evolução esperada.
+- Riscos.
+- Providências.
+- Solicitações.
+- Ações futuras em 12, 24 e 48 horas.
+
+## 17.8. Mapa
+
+Incorporar mapa operacional com:
+
+- Evento.
+- Áreas atingidas.
+- Áreas de risco.
+- Abrigos.
+- Equipes.
+- Instalações críticas.
+
+## 17.9. Versionamento
+
+Criar SITREP 001, 002, 003 etc.
+
+Cada versão deverá manter seu conteúdo original e data de referência.
+
+Permitir comparação entre versões.
+
+Não sobrescrever documentos finalizados.
+
+## 17.10. PDF
+
+Gerar documento profissional com:
+
+- Capa.
+- Identificação institucional.
+- Tabelas.
+- Gráficos.
+- Mapas.
+- Fotografias.
+- Assinaturas.
+- Rodapé.
+- Numeração.
+- Anexos.
+
+---
+
+# 18. DANOS E PREJUÍZOS
+
+Separar:
+
+- Danos humanos.
+- Danos materiais.
+- Danos ambientais.
+- Danos públicos.
+- Danos privados.
+- Prejuízos econômicos.
+- Prejuízos sociais.
+- Prejuízos produtivos.
+
+Cada registro deverá ter:
+
+- Evento.
+- Localização.
+- Categoria.
+- Descrição.
+- Quantidade.
+- Unidade.
+- Valor estimado.
+- Fonte da estimativa.
+- Responsável.
+- Fotografias.
+- Comprovantes.
+- Data.
+- Situação de validação.
+
+Criar consolidação para apoiar os procedimentos de reconhecimento de situação de emergência e estado de calamidade pública.
+
+---
+
+# 19. ESTOQUES E LOGÍSTICA HUMANITÁRIA
+
+Categorias:
+
+- Alimentos.
+- Água.
+- Roupas.
+- Cobertores.
+- Colchões.
+- Higiene.
+- Limpeza.
+- Medicamentos.
+- Construção.
+- EPI.
+- Combustíveis.
+- Salvamento.
+
+Implementar:
+
+- Entradas.
+- Saídas.
+- Transferências.
+- Doações.
+- Distribuições.
+- Consumo por evento.
+- Lotes.
+- Validades.
+- Inventários.
+- Estoques mínimos.
+- Estoques críticos.
+- Responsáveis.
+- Destinatários.
+- Comprovantes.
+
+Relacionar movimentações a eventos, abrigos, famílias e instituições.
+
+Implementar rastreabilidade de lotes e alertas de validade.
+
+Não permitir saldo negativo sem exceção autorizada.
+
+---
+
+# 20. PLANOS DE CONTINGÊNCIA E PREVENÇÃO
+
+Cadastrar planos para:
+
+- Inundações.
+- Alagamentos.
+- Deslizamentos.
+- Incêndios florestais.
+- Vendavais.
+- Estiagens.
+- Barragens.
+- Produtos perigosos.
+- Eventos de massa.
+
+Cada plano deverá conter:
+
+- Cenários.
+- Áreas vulneráveis.
+- Critérios de acionamento.
+- Níveis de alerta.
+- Responsabilidades.
+- Órgãos participantes.
+- Contatos.
+- Recursos.
+- Rotas.
+- Pontos de encontro.
+- Abrigos.
+- Procedimentos.
+- Fluxogramas.
+- Anexos.
+- Versões.
+- Aprovações.
+- Revisões.
+
+Criar gestão de simulados de mesa e campo.
+
+Registrar participantes, tempos, falhas e melhorias.
+
+---
+
+# 21. ALERTAS E COMUNICAÇÃO
+
+Cadastrar:
+
+- Alertas de inundação.
+- Deslizamento.
+- Incêndio.
+- Meteorológicos.
+- Barragens.
+- Interdição.
+- Evacuação.
+- Abrigo.
+- Apoio.
+
+Cada alerta deverá possuir:
+
+- Código.
+- Data.
+- Área.
+- Coordenadas.
+- Polígono.
+- Severidade.
+- Mensagem.
+- Instruções.
+- Responsável.
+- Validade.
+- Situação.
+- Histórico.
+- Fonte.
+
+Preparar mensagens para canais institucionais.
+
+O envio efetivo por SMS, telefonia, sirenes ou sistemas externos dependerá de integração e autorização.
+
+Não declarar que uma mensagem foi enviada quando apenas foi preparada.
+
+---
+
+# 22. INSTALAÇÕES E INFRAESTRUTURA CRÍTICA
+
+Importar as 195 tipologias fornecidas.
+
+Cadastrar:
+
+- Hospitais.
+- Unidades de saúde.
+- Escolas.
+- Creches.
+- Delegacias.
+- Quartéis.
+- Bombeiros.
+- Pontes.
+- Barragens.
+- Estações de tratamento.
+- Subestações.
+- Aeroportos.
+- Rodoviárias.
+- Portos.
+- Indústrias.
+- Centros de distribuição.
+- Ginásios.
+- Centros comunitários.
+
+Cada instalação deverá ter:
+
+- Código.
+- Tipologia.
+- Nome.
+- Endereço.
+- Coordenadas.
+- Responsável.
+- Telefone.
+- Capacidade.
+- Horários.
+- Condição operacional.
+- Fotografias.
+- Vulnerabilidades.
+- Acessibilidade.
+- Histórico de inspeções.
+
+Implementar análise de interseção com áreas de risco.
+
+---
+
+# 23. VOLUNTÁRIOS E INSTITUIÇÕES PARCEIRAS
+
+Cadastrar:
+
+- Voluntários.
+- ONGs.
+- Associações.
+- Empresas.
+- Instituições assistenciais.
+- Órgãos municipais.
+- Órgãos estaduais.
+- Órgãos federais.
+- Bombeiros.
+- Polícias.
+- Forças Armadas.
+- Serviços de saúde.
+
+Controlar:
+
+- Disponibilidade.
+- Especialidades.
+- Contatos.
+- Recursos oferecidos.
+- Autorizações.
+- Treinamento.
+- Participação.
+- Histórico.
+
+---
+
+# 24. GESTÃO DOCUMENTAL
+
+Criar repositório digital com:
+
+PDF, DOCX, XLSX, CSV, JPG, PNG, TIFF, KML, KMZ, GeoJSON, GPX e SHP.
+
+Implementar:
+
+- Cadastro.
+- Indexação.
+- Pesquisa.
+- Classificação.
+- Versões.
+- Controle de acesso.
+- Associação a eventos.
+- Protocolos.
+- Histórico.
+- Impressão.
+- Exportação.
+
+Armazenar documentos fora do banco principal, mantendo metadados, referências e hashes no SQLite.
+
+Verificar integridade dos arquivos.
+
+---
+
+# 25. ESTATÍSTICAS E INDICADORES
+
+Criar construtor de relatórios.
+
+Permitir escolher:
+
+- Campos.
+- Períodos.
+- Filtros.
+- Agrupamentos.
+- Ordenações.
+- Gráficos.
+- Mapas.
+- Exportações.
+
+Relatórios:
+
+1. Eventos abertos.
+2. Eventos encerrados.
+3. Eventos CODAR.
+4. Eventos COBRADE.
+5. Classes de emergência.
+6. Eventos por bairro.
+7. Eventos por município.
+8. Eventos por período.
+9. Equipes empregadas.
+10. Recursos mobilizados.
+11. Viaturas.
+12. Abrigos.
+13. Pessoas assistidas.
+14. Danos.
+15. Despesas.
+16. Tempo de resposta.
+17. Vistorias.
+18. Áreas de risco.
+19. Alertas.
+20. SITREPs.
+
+Exportar PDF, XLSX, CSV e PNG.
+
+---
+
+# 26. INTELIGÊNCIA ARTIFICIAL
+
+Implementar IA como camada assistiva, sem dependência para funcionamento básico.
+
+## 26.1. Assistente operacional
+
+- Consultar histórico.
+- Resumir ocorrências.
+- Sugerir classificação.
+- Identificar campos incompletos.
+- Elaborar minutas.
+- Preparar SITREP.
+- Comparar atualizações.
+- Identificar inconsistências.
+
+## 26.2. Inteligência territorial
+
+- Recorrência espacial.
+- Concentração de ocorrências.
+- Cruzamento com áreas de risco.
+- Identificação de instalações expostas.
+- Análise de cobertura operacional.
+
+## 26.3. Inteligência logística
+
+- Identificar falta de recursos.
+- Identificar conflitos de alocação.
+- Sugerir distribuição.
+- Analisar estoques.
+- Estimar necessidades com parâmetros explícitos.
+
+## 26.4. Análise de cenários
+
+Permitir simulações hipotéticas de:
+
+- Inundações.
+- Deslizamentos.
+- Evacuações.
+- Ocupação de abrigos.
+- Demanda logística.
+- Mobilização de equipes.
+
+## 26.5. IA offline
+
+Preparar integração com modelos locais.
+
+Quando o modelo não estiver disponível, todos os outros módulos deverão continuar funcionando.
+
+## 26.6. Segurança decisória
+
+A IA nunca deverá:
+
+- Inventar dados.
+- Declarar oficialmente desastres.
+- Determinar evacuações.
+- Emitir laudos técnicos em nome de profissionais.
+- Substituir autoridades.
+- Transformar estimativas em fatos.
+
+Toda recomendação deverá apresentar sua fundamentação, dados utilizados e limitações.
+
+---
+
+# 27. DIÁRIO OPERACIONAL E CENTRO DE COMANDO
+
+Criar uma linha cronológica única por evento.
+
+Registrar:
+
+- Comunicação.
+- Registro.
+- Acionamento.
+- Deslocamento.
+- Chegada.
+- Operação.
+- Mobilização.
+- Desmobilização.
+- Atividades.
+- Decisões.
+- Alertas.
+- Atualizações.
+- Encerramento.
+
+O centro de operações deverá mostrar mapa amplo, eventos ativos, equipes, viaturas, abrigos, recursos, alertas e SITREP.
+
+Permitir abrir a ficha completa de um evento diretamente pelo mapa.
+
+---
+
+# 28. EVACUAÇÃO E INTERDIÇÕES
+
+## Evacuação
+
+Cadastrar:
+
+- Área.
+- Origem.
+- População estimada.
+- População efetivamente evacuada.
+- Rotas.
+- Pontos de encontro.
+- Abrigos.
+- Transporte.
+- Equipes.
+- Pessoas com mobilidade reduzida.
+- Pessoas transferidas.
+- Horários.
+- Conclusão.
+
+## Interdições
+
+Cadastrar:
+
+- Imóvel ou área.
+- Endereço.
+- Coordenadas.
+- Motivo.
+- Responsável.
+- Laudo.
+- Data.
+- Prazo de reavaliação.
+- Fotografias.
+- Situação.
+- Liberação.
+
+---
+
+# 29. MONITORAMENTO HIDROMETEOROLÓGICO
+
+Permitir registrar e importar:
+
+- Pluviometria.
+- Níveis de rios.
+- Temperatura.
+- Vento.
+- Umidade.
+- Reservatórios.
+- Histórico de precipitação.
+- Alertas oficiais.
+
+Cada dado deverá ter:
+
+- Fonte.
+- Data.
+- Hora.
+- Unidade.
+- Valor.
+- Tipo: medido, previsto ou estimado.
+- Localização.
+- Confiabilidade.
+
+Quando offline, exibir a data e hora da última atualização.
+
+Não apresentar dados antigos como condições atuais.
+
+---
+
+# 30. MODELO DE BANCO DE DADOS
+
+Criar banco relacional normalizado, com identificadores UUID e relacionamentos explícitos.
+
+Todas as tabelas de negócio deverão contemplar, conforme aplicável:
+
+- id.
+- municipio_id.
+- created_at.
+- updated_at.
+- created_by.
+- updated_by.
+- deleted_at.
+- version.
+- source_installation_id.
+
+## 30.1. Tabelas principais
+
+ADMINISTRAÇÃO:
+- municipios.
+- estados.
+- regioes.
+- distritos.
+- bairros.
+- localidades.
+- logradouros.
+- usuarios.
+- perfis.
+- permissoes.
+- usuarios_perfis.
+
+CATÁLOGOS:
+- codar.
+- cobrade.
+- classes_emergencia.
+- tipos_desastre.
+- consequencias.
+- tipos_logradouro.
+- unidades.
+- disponibilidades.
+- tipologias_instalacoes.
+
+EVENTOS:
+- eventos.
+- solicitantes.
+- ocorrencias.
+- eventos_historico.
+- eventos_localizacoes.
+- eventos_anexos.
+- eventos_classificacoes.
+
+OPERAÇÕES:
+- equipes.
+- agentes.
+- equipes_membros.
+- mobilizacoes.
+- atividades_operacionais.
+- diario_operacional.
+
+RECURSOS:
+- categorias_recursos.
+- recursos.
+- estoques.
+- lotes.
+- movimentacoes_estoque.
+- alocacoes_recursos.
+- locais_armazenamento.
+
+FROTA:
+- viaturas.
+- viaturas_posicoes.
+- atribuicoes_viaturas.
+- abastecimentos.
+- manutencoes.
+
+ABRIGOS:
+- abrigos.
+- ocupacoes_abrigo.
+- familias.
+- pessoas_abrigadas.
+- movimentacoes_acolhimento.
+
+GIS:
+- camadas.
+- setores_risco.
+- geometrias.
+- pontos_criticos.
+- instalacoes.
+- rotas.
+- areas_evacuacao.
+- pontos_encontro.
+
+INSPEÇÕES:
+- vistorias.
+- formularios_vistoria.
+- perguntas.
+- respostas.
+- fotografias_vistoria.
+
+DANOS:
+- danos_humanos.
+- danos_materiais.
+- danos_ambientais.
+- prejuizos.
+- avaliacoes.
+
+PLANEJAMENTO:
+- planos_contingencia.
+- planos_versoes.
+- cenarios.
+- procedimentos.
+- simulados.
+- simulados_resultados.
+
+DOCUMENTOS:
+- documentos.
+- documentos_versoes.
+- anexos.
+- relatorios.
+- relatorios_situacao.
+- relatorios_versoes.
+
+ADMINISTRAÇÃO:
+- auditoria.
+- logs_acesso.
+- sessoes.
+- backups.
+- pacotes_sincronizacao.
+- sincronizacoes.
+- conflitos_sincronizacao.
+- configuracoes.
+
+## 30.2. Relacionamentos
+
+Implementar:
+
+- Evento 1:N ocorrências.
+- Evento 1:N históricos.
+- Evento N:N equipes.
+- Equipe N:N agentes.
+- Evento N:N viaturas.
+- Evento N:N recursos.
+- Evento 1:N relatórios.
+- Abrigo 1:N ocupações.
+- Ocupação 1:N pessoas.
+- Recurso 1:N movimentações.
+- Evento N:N áreas geográficas.
+- Instalação N:N áreas de risco.
+
+Utilizar tabelas associativas com identificadores próprios quando necessário para armazenar horários, quantidades, estados e demais atributos da relação.
+
+Não armazenar listas relacionais críticas em campos JSON.
+
+JSON poderá ser utilizado apenas para configurações e estruturas realmente flexíveis.
+
+---
+
+# 31. MOTOR CRUD UNIVERSAL
+
+Criar um motor de cadastros reutilizável.
+
+Todos os módulos deverão possuir:
+
+- Criar.
+- Consultar.
+- Editar.
+- Excluir logicamente.
+- Reativar.
+- Arquivar.
+- Pesquisar.
+- Filtrar.
+- Ordenar.
+- Paginar.
+- Importar.
+- Exportar.
+- Imprimir.
+- Histórico.
+- Auditoria.
+
+Criar:
+
+- Formulários configuráveis.
+- Validação de campos.
+- Controle de obrigatoriedade.
+- Campos condicionais.
+- Relacionamentos.
+- Mensagens de erro.
+- Detecção de duplicidades.
+- Confirmação de operações críticas.
+
+Não criar CRUDs isolados para entidades que devem compartilhar o mesmo cadastro.
+
+---
+
+# 32. TRANSFERÊNCIA POR PENDRIVE — PORTABILIDADE USB
+
+Este módulo é obrigatório e deverá ser implementado integralmente.
+
+Nome: PORTABILIDADE E SINCRONIZAÇÃO USB.
+
+## 32.1. Pacotes
+
+Criar formato:
+
+.sgodcm
+
+Cada pacote deverá conter:
+
+- Banco de dados ou alterações selecionadas.
+- Anexos.
+- Fotografias.
+- Mapas.
+- Documentos.
+- Manifesto JSON.
+- Versão do sistema.
+- Município de origem.
+- Instalação de origem.
+- Usuário.
+- Data.
+- Identificadores dos registros.
+- Hash SHA-256.
+- Informações de integridade.
+
+## 32.2. Tipos de exportação
+
+- Completa.
+- Incremental.
+- Por evento.
+- Por período.
+- Por módulo.
+- Por seleção.
+- Apenas documentos.
+- Apenas mapas.
+- Apenas cadastros.
+
+## 32.3. Exportação
+
+1. Selecionar destino.
+2. Verificar espaço.
+3. Preparar cópia consistente do banco.
+4. Coletar anexos.
+5. Gerar manifesto.
+6. Calcular hashes.
+7. Criptografar.
+8. Empacotar.
+9. Verificar.
+10. Registrar auditoria.
+
+## 32.4. Importação
+
+1. Selecionar pacote.
+2. Verificar integridade.
+3. Verificar assinatura, quando disponível.
+4. Validar versão.
+5. Validar município.
+6. Validar estrutura.
+7. Identificar registros existentes.
+8. Detectar conflitos.
+9. Apresentar pré-visualização.
+10. Permitir resolução.
+11. Importar transacionalmente.
+12. Verificar integridade.
+13. Gerar relatório.
+14. Registrar auditoria.
+
+## 32.5. Conflitos
+
+Não utilizar simplesmente a regra última escrita vence.
+
+Comparar:
+
+- UUID.
+- Versão.
+- Origem.
+- Data.
+- Autor.
+- Histórico.
+
+Oferecer:
+
+- Manter versão local.
+- Aceitar versão recebida.
+- Mesclar campos compatíveis.
+- Criar nova versão.
+- Solicitar análise manual.
+
+Nunca apagar silenciosamente informações.
+
+A importação de um pacote já processado deverá ser idempotente.
+
+## 32.6. Backup
+
+Implementar:
+
+- Backup automático.
+- Manual.
+- Completo.
+- Incremental.
+- Criptografado.
+- Verificado.
+- Histórico.
+- Restauração integral.
+- Restauração seletiva.
+
+Antes de restaurar, gerar cópia do estado atual.
+
+Nunca copiar diretamente um banco SQLite em uso sem procedimento de backup consistente.
+
+---
+
+# 33. SEGURANÇA E LGPD
+
+Implementar perfis:
+
+- Administrador geral.
+- Coordenador municipal.
+- Supervisor operacional.
+- Agente.
+- Gestor de abrigos.
+- Gestor de recursos.
+- Analista GIS.
+- Técnico de campo.
+- Auditor.
+- Consulta.
+
+Implementar:
+
+- Login individual.
+- Hash seguro de senha.
+- Controle de sessão.
+- Bloqueio por tentativas.
+- Permissões por módulo.
+- Permissões por município.
+- Controle de documentos.
+- Auditoria.
+- Criptografia de backups.
+- Retenção.
+- Exportação controlada.
+- Proteção de dados sensíveis.
+
+Registrar todas as operações críticas.
+
+Implementar trilha de auditoria com encadeamento de hashes e mecanismos que dificultem adulteração.
+
+Não afirmar que uma tabela é imutável se o próprio administrador do banco puder modificá-la sem qualquer evidência.
+
+Observar a LGPD, especialmente quanto a dados de crianças, pessoas acolhidas, saúde e pessoas vulneráveis.
+
+---
+
+# 34. INTEGRAÇÕES INSTITUCIONAIS
+
+Preparar compatibilidade com:
+
+- Lei nº 12.608/2012.
+- Lei nº 14.750/2023.
+- Decreto nº 12.652/2025.
+- SINPDEC.
+- S2ID.
+- CENAD.
+- CEMADEN.
+- INMET.
+- ANA.
+- IBGE.
+- SGB/CPRM.
+
+Criar módulo de preparação de informações para S2ID.
+
+Permitir consolidar:
+
+- Caracterização do desastre.
+- Danos humanos.
+- Danos materiais.
+- Prejuízos.
+- Fotografias.
+- Relatórios.
+- Mapas.
+- Documentos.
+
+Não afirmar integração automática sem API ou autorização oficial.
+
+Implementar exportação estruturada e documentação compatível quando não existir integração automatizada.
+
+Manter catálogos normativos versionados e permitir atualização controlada.
+
+---
+
+# 35. INTERFACE VISUAL
+
+Criar interface de centro de operações moderno.
+
+Padrão visual:
+
+- Azul-marinho institucional.
+- Azul médio.
+- Branco.
+- Cinza.
+- Vermelho para emergência.
+- Laranja para atenção.
+- Amarelo para advertência.
+- Verde para normalidade.
+
+A interface deverá ter:
+
+- Menu lateral.
+- Barra superior.
+- Indicadores.
+- Tabelas profissionais.
+- Formulários por abas.
+- Mapas interativos.
+- Painéis laterais.
+- Modais.
+- Gráficos.
+- Linha do tempo.
+- Pesquisa global.
+
+Criar identidade visual original para SYGMA DEFESA CIVIL AI.
+
+Não utilizar brasões de municípios reais sem autorização.
+
+Permitir configuração de logotipo, brasão e identidade institucional por instalação.
+
+## Telas fundamentais
+
+1. Dashboard.
+2. Centro de Operações.
+3. Cadastro de evento.
+4. Pesquisa de eventos.
+5. Mapa GIS.
+6. Gestão de equipes.
+7. Gestão de viaturas.
+8. Recursos.
+9. Estoques.
+10. Abrigos.
+11. Vistorias.
+12. SITREP.
+13. Relatórios.
+14. Portabilidade USB.
+15. Administração.
+
+Criar modo de campo com botões grandes, formulários simplificados e uso confortável em tablets.
+
+---
+
+# 36. FÓRMULAS E VALIDAÇÕES MATEMÁTICAS
+
+Implementar fórmulas em serviços centralizados e testáveis.
+
+## Ocupação de abrigo
+
+Ocupação (%) = pessoas acolhidas / capacidade operacional × 100.
+
+## Disponibilidade de frota
+
+Disponibilidade (%) = viaturas disponíveis / frota considerada × 100.
+
+## Tempo de resposta
+
+Tempo de resposta = horário de chegada − horário de registro da solicitação.
+
+Apresentar também separadamente o tempo entre acionamento e chegada.
+
+## Estoque
+
+Saldo final = saldo inicial + entradas − saídas − perdas e ajustes negativos.
+
+## Taxa de recorrência
+
+Calcular eventos por área e período, especificando a unidade territorial e o intervalo.
+
+## Danos
+
+Consolidar valores por categoria, fonte, evento e período.
+
+Regras:
+
+- Não dividir por zero.
+- Não aceitar quantidades negativas indevidas.
+- Não misturar unidades.
+- Validar datas.
+- Validar coordenadas.
+- Validar capacidades.
+- Validar duplicidades.
+- Tratar campos nulos.
+- Não misturar estimativas com valores confirmados.
+
+Implementar testes unitários para todas as fórmulas.
+
+---
+
+# 37. REQUISITOS DE DESEMPENHO
+
+Objetivos:
+
+- Consultas locais comuns abaixo de 1 segundo em bases de referência adequadas.
+- Paginação em grandes tabelas.
+- Índices de pesquisa.
+- Processamento assíncrono de relatórios.
+- Otimização de mapas.
+- Carregamento progressivo.
+- Compactação de anexos.
+- Operações transacionais.
+- Recuperação após interrupção.
+
+A aplicação deverá suportar milhares de eventos e dezenas de milhares de registros relacionados, com possibilidade de crescimento.
+
+---
+
+# 38. ESTRUTURA DE ARQUIVOS
+
+Criar estrutura organizada:
+
+SYGMA-DEFESA-CIVIL-AI/
+
+src/
+- main/
+- preload/
+- renderer/
+- components/
+- pages/
+- modules/
+- services/
+- repositories/
+- database/
+- migrations/
+- validation/
+- gis/
+- reports/
+- synchronization/
+- security/
+- ai/
+- utils/
+
+data/
+- database/
+- documents/
+- photographs/
+- maps/
+- tiles/
+- reports/
+- exports/
+- backups/
+- packages/
+- logs/
+
+tests/
+- unit/
+- integration/
+- database/
+- gis/
+- reports/
+- security/
+- synchronization/
+- e2e/
+
+docs/
+- user-manual/
+- technical-manual/
+- database/
+- architecture/
+- reports/
+- operations/
+
+Não armazenar dados de produção dentro de pastas temporárias ou dependentes da reinstalação do programa.
+
+---
+
+# 39. TESTES OBRIGATÓRIOS
+
+Criar testes automatizados para:
+
+1. CRUD.
+2. Banco.
+3. Integridade referencial.
+4. Numeração de eventos.
+5. Duplicidade.
+6. Mobilização.
+7. Viaturas.
+8. Recursos.
+9. Estoques.
+10. Abrigos.
+11. Ocupação.
+12. Mapas.
+13. Geometrias.
+14. SITREP.
+15. PDF.
+16. Gráficos.
+17. Permissões.
+18. Auditoria.
+19. Backup.
+20. Restauração.
+21. Importação.
+22. Exportação.
+23. Conflitos.
+24. Funcionamento offline.
+
+Criar testes específicos para interrupção inesperada do programa durante gravações.
+
+---
+
+# 40. CRITÉRIOS DE ACEITAÇÃO
+
+O sistema somente poderá ser considerado operacional quando:
+
+- A aplicação abrir sem internet.
+- Os cadastros funcionarem.
+- Os dados persistirem após reinicialização.
+- Os eventos possuírem índice único.
+- As equipes puderem ser mobilizadas.
+- As viaturas puderem ser atribuídas.
+- Os recursos forem movimentados.
+- Os abrigos controlarem ocupação.
+- Os mapas forem visualizados offline.
+- As camadas GIS forem importadas.
+- Os SITREPs forem gerados.
+- Os PDFs forem impressos.
+- Os gráficos refletirem dados reais.
+- Os usuários tiverem permissões.
+- A auditoria registrar alterações.
+- O backup puder ser restaurado.
+- O pendrive transportar dados.
+- A importação não duplicar registros.
+- Os conflitos forem identificados.
+- Nenhum módulo essencial depender de internet.
+
+Criar relatório automatizado de testes com resultados PASSOU/FALHOU.
+
+Não marcar como concluída funcionalidade que não tenha sido testada.
+
+---
+
+# 41. ESTRATÉGIA DE IMPLEMENTAÇÃO NO AI STUDIO
+
+Desenvolver o produto de forma progressiva, mas mantendo a arquitetura global definida neste prompt.
+
+Não tentar substituir módulos funcionais por protótipos visuais.
+
+Priorizar:
+
+FASE 1 — Fundação:
+Electron, React, TypeScript, SQLite, autenticação, CRUD, auditoria, municípios e catálogos.
+
+FASE 2 — Operações:
+Eventos, chamados, equipes, recursos, viaturas e diário operacional.
+
+FASE 3 — GIS:
+Mapas, áreas de risco, instalações e georreferenciamento.
+
+FASE 4 — Assistência:
+Abrigos, pessoas acolhidas, evacuação e logística.
+
+FASE 5 — Documentação:
+SITREP, danos, relatórios e PDFs.
+
+FASE 6 — Portabilidade:
+Backup, pendrive, importação, exportação e conflitos.
+
+FASE 7 — Inteligência:
+IA, indicadores, monitoramento e análise de cenários.
+
+FASE 8 — Homologação:
+Testes, correções, segurança, documentação e instalador.
+
+**IMPORTANTE:**
+
+Se a geração ultrapassar os limites de contexto ou execução, preserve os arquivos e módulos já implementados e prossiga a partir da arquitetura existente.
+
+Não recrie o projeto do zero a cada etapa.
+
+Não remova funcionalidades existentes para implementar novas.
+
+Não substitua serviços funcionais por dados estáticos.
+
+Manter o banco de dados e as migrações compatíveis entre versões.
+
+---
+
+# 42. ENTREGÁVEIS
+
+Produzir:
+
+1. Código-fonte integral.
+2. Aplicação desktop.
+3. Banco SQLite.
+4. Modelo de dados.
+5. Dicionário de dados.
+6. Migrações.
+7. Motor CRUD.
+8. Módulos operacionais.
+9. SIG.
+10. Relatórios PDF.
+11. Exportação XLSX e CSV.
+12. Sistema de backup.
+13. Sistema de portabilidade USB.
+14. Segurança.
+15. Auditoria.
+16. Testes automatizados.
+17. Manual do usuário.
+18. Manual técnico.
+19. Manual de instalação.
+20. Manual de recuperação.
+21. Dados demonstrativos fictícios separados da produção.
+22. Instalador Windows.
+23. Versão portátil.
+24. Documentação de atualização.
+
+---
+
+# 43. DIRETRIZ FINAL DE DESENVOLVIMENTO
+
+Desenvolva o SYGMA DEFESA CIVIL AI como uma plataforma profissional de gestão municipal de Proteção e Defesa Civil, com qualidade de software comercial.
+
+O resultado deverá integrar, em um mesmo ambiente:
+
+PREVENÇÃO + PREPARAÇÃO + RESPOSTA + RECUPERAÇÃO + INTELIGÊNCIA.
+
+O cadastro de um evento deverá alimentar automaticamente:
+
+- Painel.
+- Mapa.
+- Histórico.
+- Equipes.
+- Viaturas.
+- Recursos.
+- Abrigos.
+- Danos.
+- SITREP.
+- Estatísticas.
+- Relatórios.
+
+Não exigir repetição de dados já existentes.
+
+Garantir que o sistema continue operacional quando houver interrupção de internet.
+
+Garantir que a memória institucional sobreviva à troca de computadores, usuários e gestores.
+
+Garantir que dados, documentos e mapas possam ser transportados por pendrive com segurança e integridade.
+
+Garantir que todas as operações sejam rastreáveis.
+
+Garantir que o sistema seja expansível para consórcios intermunicipais e coordenações regionais sem misturar informações de municípios diferentes.
+
+**ORDEM FINAL: CONSTRUA UM SISTEMA REAL, NÃO UMA APRESENTAÇÃO DE TELAS.**
+
+Comece pela estrutura técnica, banco de dados, migrações, motor CRUD e identidade visual. Em seguida, implemente os módulos integrados, mantendo persistência real, testes e documentação.
+
+Ao final de cada etapa, apresente:
+
+- Arquivos criados.
+- Arquivos modificados.
+- Funcionalidades implementadas.
+- Tabelas criadas.
+- Testes realizados.
+- Testes aprovados.
+- Problemas encontrados.
+- Pendências.
+- Próxima etapa.
+
+Não declare o sistema concluído enquanto os critérios de aceitação não tiverem sido efetivamente verificados.
+
+**OBJETIVO FINAL: ENTREGAR O SYGMA DEFESA CIVIL AI COMO UM SISTEMA MUNICIPAL INTEGRADO, ROBUSTO, MODERNO, INTELIGENTE, GEORREFERENCIADO, OFFLINE-FIRST, PORTÁTIL E OPERACIONAL, ADEQUADO À REALIDADE DA PROTEÇÃO E DEFESA CIVIL BRASILEIRA.**
